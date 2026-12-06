@@ -50,11 +50,11 @@
       display: grid;
       align-content: start;
       gap: 20px;
-      page-break-after: always;
+      break-after: page;
     }
 
     .slide:last-child {
-      page-break-after: auto;
+      break-after: auto;
     }
 
     .kicker {
@@ -137,6 +137,15 @@
       color: #e7fff2;
     }
 
+    .metric-note {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--warn);
+    }
+
     ul {
       margin: 0;
       padding-left: 18px;
@@ -186,8 +195,12 @@
       .slide {
         border-radius: 0;
         border: 0;
-        min-height: 100vh;
-        padding: 48px;
+        break-inside: avoid;
+        min-height: auto;
+        padding: 40px;
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
     }
   </style>
@@ -199,7 +212,7 @@
       <h1>AI Infrastructure for <span class="grad">Paint Manufacturing</span></h1>
       <p class="big">We are building a scalable cloud platform that turns formulation know-how, QC data, and technical documentation into operational intelligence for manufacturers.</p>
       <div class="pill">Industrial AI · B2B SaaS Platform</div>
-      <p>March 2026</p>
+      <p>December 2026</p>
     </section>
 
     <section class="slide">
@@ -291,14 +304,14 @@
     </section>
 
     <section class="slide">
-      <p class="kicker">07 Traction Narrative</p>
-      <h2>Execution-focused with clear value proof points</h2>
+      <p class="kicker">07 Target Outcomes</p>
+      <h2>Pilot targets for the first plant deployments</h2>
       <div class="grid-3">
-        <article class="metric"><strong>40%</strong> Faster formulation iteration cycles</article>
-        <article class="metric"><strong>28%</strong> Lower defect rework rates</article>
-        <article class="metric"><strong>3x</strong> Faster documentation workflows</article>
+        <article class="metric"><strong>40%</strong> Faster formulation iteration cycles<span class="metric-note">Target</span></article>
+        <article class="metric"><strong>28%</strong> Lower defect rework rates<span class="metric-note">Target</span></article>
+        <article class="metric"><strong>3x</strong> Faster documentation workflows<span class="metric-note">Target</span></article>
       </div>
-      <p>Current phase: pilot-ready product package and enterprise demo workflow for partner onboarding.</p>
+      <p>These are pilot targets, not measured customer results. Current phase: pilot-ready product package and enterprise demo workflow for partner onboarding.</p>
     </section>
 
     <section class="slide">
