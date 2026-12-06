@@ -12,6 +12,7 @@
   var MAX_MESSAGE_LENGTH = 800;
   // Mail clients truncate mailto: URLs at roughly 2000 characters.
   var MAX_MAILTO_LENGTH = 1900;
+  var MAX_FIELD_LENGTH = 120;
 
   document.documentElement.classList.remove('no-js');
 
@@ -163,31 +164,41 @@
         event.preventDefault();
 
         try {
+          var readField = function (id, limit) {
+            var el = document.getElementById(id);
+            return el ? el.value.trim().slice(0, limit) : '';
+          };
+
           var fields = {
-            fullName: document.getElementById('fullName').value.trim(),
-            workEmail: document.getElementById('workEmail').value.trim(),
-            companyName: document.getElementById('companyName').value.trim(),
-            roleName: document.getElementById('roleName').value.trim(),
-            demoMessage: document.getElementById('demoMessage').value.trim().slice(0, MAX_MESSAGE_LENGTH)
+            fullName: readField('fullName', MAX_FIELD_LENGTH),
+            workEmail: readField('workEmail', MAX_FIELD_LENGTH + 40),
+            companyName: readField('companyName', MAX_FIELD_LENGTH),
+            roleName: readField('roleName', MAX_FIELD_LENGTH),
+            demoMessage: readField('demoMessage', MAX_MESSAGE_LENGTH)
           };
 
           var subject = 'Investor Demo Request - ' + (fields.companyName || 'Interested Organization');
-          var body = buildBody(fields);
-          var mailto = 'mailto:' + CONTACT_ADDRESS +
-            '?subject=' + encodeURIComponent(subject) +
-            '&body=' + encodeURIComponent(body);
+          var buildMailto = function () {
+            return 'mailto:' + CONTACT_ADDRESS +
+              '?subject=' + encodeURIComponent(subject) +
+              '&body=' + encodeURIComponent(buildBody(fields));
+          };
 
           // Shorten the free-text answer rather than hand the mail client a URL
-          // it will silently cut off.
+          // it will silently cut off, then drop the optional fields if the URL
+          // is still too long.
+          var mailto = buildMailto();
           while (mailto.length > MAX_MAILTO_LENGTH && fields.demoMessage.length > 0) {
             fields.demoMessage = fields.demoMessage.slice(0, Math.max(0, fields.demoMessage.length - 120));
-            body = buildBody(fields);
-            mailto = 'mailto:' + CONTACT_ADDRESS +
-              '?subject=' + encodeURIComponent(subject) +
-              '&body=' + encodeURIComponent(body);
+            mailto = buildMailto();
+          }
+          if (mailto.length > MAX_MAILTO_LENGTH) {
+            fields.companyName = fields.companyName.slice(0, 60);
+            fields.roleName = fields.roleName.slice(0, 60);
+            mailto = buildMailto();
           }
 
-          lastRequestBody = body;
+          lastRequestBody = buildBody(fields);
           window.location.href = mailto;
           if (formStatus) {
             formStatus.textContent = 'Opening your email app with a prefilled investor request...';
