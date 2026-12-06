@@ -255,6 +255,20 @@
       font-family: "Sora", "Segoe UI", sans-serif;
     }
 
+    .stat-note {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--alert);
+    }
+
+    .stats-note {
+      margin-top: 16px;
+      font-size: 0.9rem;
+    }
+
     .stack {
       display: grid;
       gap: 14px;
@@ -595,7 +609,8 @@
           <h3>Live Assistant Simulation</h3>
           <div class="chat-bubble ask">Operator: Why is this exterior batch cracking after drying?</div>
           <div class="chat-bubble answer typing" id="typed-output">AI: Likely binder rigidity + solvent ratio imbalance. Recommend plasticizer adjustment and staged cure profile.</div>
-          <div class="chat-bubble ask">System: Confidence 91% from 1,432 related documents and 88 historical production logs.</div>
+          <div class="chat-bubble ask">System: Answer grounded in indexed technical documents and production logs.</div>
+          <p class="status-note">Illustrative output, not a live model response.</p>
         </aside>
       </div>
     </section>
@@ -607,18 +622,21 @@
           Emara AI is a multi-client industrial SaaS platform. We continuously process technical documents and production data for real-time inference, cross-plant insights, and defensible model performance.
         </p>
         <div class="stats">
-          <article class="stat reveal"><strong>40%</strong> Faster formulation cycles</article>
-          <article class="stat reveal"><strong>28%</strong> Lower defect rework rate</article>
-          <article class="stat reveal"><strong>3x</strong> Faster technical reporting</article>
-          <article class="stat reveal"><strong>24/7</strong> AI support for plant teams</article>
+          <article class="stat reveal"><strong>40%</strong> Faster formulation cycles<span class="stat-note">Pilot target</span></article>
+          <article class="stat reveal"><strong>28%</strong> Lower defect rework rate<span class="stat-note">Pilot target</span></article>
+          <article class="stat reveal"><strong>3x</strong> Faster technical reporting<span class="stat-note">Pilot target</span></article>
+          <article class="stat reveal"><strong>24/7</strong> AI support for plant teams<span class="stat-note">Support model</span></article>
         </div>
+        <p class="section-copy reveal stats-note">
+          The percentages above are pilot targets we are working toward with design partners. They are not measured customer results.
+        </p>
       </div>
     </section>
 
     <section id="platform">
       <div class="container">
         <h2 class="section-title reveal">SaaS Platform Preview</h2>
-        <p class="section-copy reveal">A convincing product narrative for investor review: one dashboard, three outcomes, measurable operational value.</p>
+        <p class="section-copy reveal">One dashboard, three workflows: AI chat for troubleshooting, formulation studio for trade-off simulation, and QC analytics for defect trends.</p>
 
         <div class="demo reveal">
           <div class="demo-sidebar">
