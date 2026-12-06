@@ -1,0 +1,14 @@
+# Response headers for every file in public/ (Workers static assets).
+# Docs: https://developers.cloudflare.com/workers/static-assets/headers/
+# This file is parsed by Workers and is never served itself.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+
+# Markdown is displayed in the browser instead of downloaded.
+/*.md
+  Content-Type: text/plain; charset=utf-8
