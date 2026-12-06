@@ -126,17 +126,22 @@ jobs:
             FAILS="${FAILS}dangerous-html;"
           fi
 
-          # Python files, excluding test paths, compared by name only.
+          # Python files, excluding test paths, compared by name only. The
+          # per-file diffs are collected first: a deletion-only file ends its
+          # iteration non-zero, and under pipefail that hides a match found in
+          # an earlier file.
           PY_FILES=$(git diff "$BASE"...HEAD --name-only -- '*.py' | grep -v -E '(^|/)tests?/' || true)
+          PY_ADDED=""
           if [ -n "$PY_FILES" ]; then
-            if printf '%s\n' "$PY_FILES" | while IFS= read -r f; do
-                 git diff "$BASE"...HEAD -- "$f" | grep '^+' | grep -v '^+++'
-               done | grep -E '(^|[^.[:alnum:]_])print\('; then
-              FAILS="${FAILS}print-statements;"
-            fi
+            PY_ADDED=$(printf '%s\n' "$PY_FILES" | while IFS= read -r f; do
+              git diff "$BASE"...HEAD -- "$f" | grep '^+' | grep -v '^+++' || true
+            done)
+          fi
+          if printf '%s\n' "$PY_ADDED" | grep -E '(^|[^.[:alnum:]_])print\('; then
+            FAILS="${FAILS}print-statements;"
           fi
 
-          if printf '%s\n' "$DIFF_ALL" | grep -E 'sk-[a-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC )?PRIVATE KEY|xox[bap]-'; then
+          if printf '%s\n' "$DIFF_ALL" | grep -Ei 'sk-[a-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC )?PRIVATE KEY|xox[bap]-'; then
             FAILS="${FAILS}hardcoded-secrets;"
           fi
 
