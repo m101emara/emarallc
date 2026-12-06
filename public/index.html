@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -269,6 +269,20 @@
       font-size: 0.9rem;
     }
 
+    .field-hint {
+      color: #7fa3b8;
+      font-size: 0.82rem;
+      text-align: right;
+    }
+
+    .status-note a {
+      color: var(--brand);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
     .stack {
       display: grid;
       gap: 14px;
@@ -475,19 +489,6 @@
       font-size: 0.9rem;
     }
 
-    .admin-only,
-    .admin-only-inline {
-      display: none !important;
-    }
-
-    body.admin-mode .admin-only {
-      display: block !important;
-    }
-
-    body.admin-mode .admin-only-inline {
-      display: inline-flex !important;
-    }
-
     .cta {
       text-align: center;
       padding-bottom: 80px;
@@ -508,6 +509,12 @@
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Without JavaScript the reveal animation never runs, so content must show. */
+    .no-js .reveal {
+      opacity: 1;
+      transform: none;
     }
 
     .typing::after {
@@ -580,9 +587,9 @@
       <nav class="nav">
         <a href="#platform">Platform</a>
         <a href="#architecture">Architecture</a>
-        <a href="#pitch-link" class="admin-only-inline">Pitch Deck</a>
+        <a href="#pitch-link">Pitch Deck</a>
         <a href="#investor">Investor Story</a>
-        <a href="#demo" class="btn secondary admin-only-inline">Watch Demo Flow</a>
+        <a href="#demo" class="btn secondary">Watch Demo Flow</a>
       </nav>
     </div>
   </header>
@@ -601,7 +608,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn primary" href="#contact">Request Investor Demo</a>
-            <a class="btn secondary admin-only-inline" href="pitch-deck.html">Open Pitch Deck</a>
+            <a class="btn secondary" href="pitch-deck.html">Open Pitch Deck</a>
           </div>
         </div>
 
@@ -754,7 +761,8 @@
             </div>
             <div class="contact-field full">
               <label for="demoMessage">What would you like to see in the demo?</label>
-              <textarea id="demoMessage" name="demoMessage" placeholder="Tell us your focus area: formulation optimization, QC analytics, architecture, pilots, pricing..."></textarea>
+              <textarea id="demoMessage" name="demoMessage" maxlength="800" placeholder="Tell us your focus area: formulation optimization, QC analytics, architecture, pilots, pricing..."></textarea>
+              <div class="field-hint"><span id="messageCount">0 / 800</span></div>
             </div>
             <div class="contact-field full">
               <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
@@ -762,13 +770,17 @@
                 <a class="btn secondary" href="mailto:info@emarallc.us">Email Directly</a>
               </div>
               <div id="formStatus" class="status-note">Your email app will open with a prefilled message to info@emarallc.us.</div>
+              <div id="mailtoFallback" class="status-note" hidden>
+                <p>Nothing opened? Write to <a href="mailto:info@emarallc.us">info@emarallc.us</a> and paste your request, or copy it first.</p>
+                <button id="copyRequestBody" class="btn secondary" type="button">Copy request text</button>
+              </div>
             </div>
           </form>
         </div>
       </div>
     </section>
 
-    <section id="pitch-link" class="admin-only">
+    <section id="pitch-link">
       <div class="container">
         <h2 class="section-title reveal">Pitch Deck Page (Shareable Link)</h2>
         <p class="section-copy reveal">Your pitch deck is a separate page. Open it directly or copy the link and share it with investors.</p>
@@ -782,7 +794,7 @@
       </div>
     </section>
 
-    <section id="demo" class="cta admin-only">
+    <section id="demo" class="cta">
       <div class="container">
         <div class="panel reveal">
           <h2 class="section-title">Ready for Production</h2>
@@ -795,96 +807,6 @@
     </section>
   </main>
 
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const adminParam = params.get('admin');
-    if (adminParam === '1') {
-      localStorage.setItem('emarallc-admin', '1');
-    } else if (adminParam === '0') {
-      localStorage.removeItem('emarallc-admin');
-    }
-
-    const isAdminMode = localStorage.getItem('emarallc-admin') === '1';
-    if (isAdminMode) {
-      document.body.classList.add('admin-mode');
-    }
-
-    const items = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      }
-    }, { threshold: 0.14 });
-
-    for (const item of items) {
-      observer.observe(item);
-    }
-
-    // Lightweight loop to keep the hero response feeling live during demos.
-    const typedOutput = document.getElementById('typed-output');
-    const phrases = [
-      'AI: Likely binder rigidity + solvent ratio imbalance. Recommend plasticizer adjustment and staged cure profile.',
-      'AI: Top risk indicators: humidity variance, rapid cure cycle, and high film stress in current batch.',
-      'AI: Suggested action plan generated with references from historical defects and technical documents.'
-    ];
-    let idx = 0;
-
-    setInterval(() => {
-      idx = (idx + 1) % phrases.length;
-      typedOutput.textContent = phrases[idx];
-    }, 3800);
-
-    const deckUrlEl = document.getElementById('deckUrl');
-    const copyDeckBtn = document.getElementById('copyDeckLink');
-    const absoluteDeckUrl = `${window.location.origin}/pitch-deck.html`;
-    deckUrlEl.textContent = absoluteDeckUrl;
-
-    copyDeckBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(absoluteDeckUrl);
-        copyDeckBtn.textContent = 'Copied';
-        setTimeout(() => {
-          copyDeckBtn.textContent = 'Copy Share Link';
-        }, 1400);
-      } catch {
-        copyDeckBtn.textContent = 'Copy Failed';
-      }
-    });
-
-    const investorForm = document.getElementById('investorForm');
-    const formStatus = document.getElementById('formStatus');
-    investorForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const fullName = document.getElementById('fullName').value.trim();
-      const workEmail = document.getElementById('workEmail').value.trim();
-      const companyName = document.getElementById('companyName').value.trim();
-      const roleName = document.getElementById('roleName').value.trim();
-      const demoMessage = document.getElementById('demoMessage').value.trim();
-
-      const subject = `Investor Demo Request - ${companyName || 'Interested Organization'}`;
-      const bodyLines = [
-        'Hello Emara AI Team,',
-        '',
-        'I would like to request an investor demo.',
-        '',
-        `Name: ${fullName}`,
-        `Work Email: ${workEmail}`,
-        `Company: ${companyName || 'Not provided'}`,
-        `Role: ${roleName || 'Not provided'}`,
-        '',
-        'Demo Focus:',
-        demoMessage || 'General platform overview',
-        '',
-        `Source URL: ${window.location.href}`
-      ];
-
-      const mailto = `mailto:info@emarallc.us?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-      window.location.href = mailto;
-      formStatus.textContent = 'Opening your email app with a prefilled investor request...';
-    });
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>
