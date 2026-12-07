@@ -40,4 +40,5 @@
   <text x="700" y="590" fill="#d6ecfa" font-size="22" font-family="Space Grotesk, Segoe UI, sans-serif">Estimated trial cycle reduction: 40%</text>
   <text x="700" y="628" fill="#d6ecfa" font-size="22" font-family="Space Grotesk, Segoe UI, sans-serif">Estimated cost impact per line: -18%</text>
   <text x="700" y="666" fill="#d6ecfa" font-size="22" font-family="Space Grotesk, Segoe UI, sans-serif">AI confidence: 88% (historical + document-grounded)</text>
+  <text x="700" y="814" text-anchor="middle" fill="#ffbe5c" font-size="22" font-family="Space Grotesk, Segoe UI, sans-serif">Illustrative mockup: example figures, not measured results</text>
 </svg>

@@ -27,11 +27,12 @@
 
   <rect x="120" y="632" width="380" height="96" rx="16" fill="#0f2738" stroke="#2e5872"/>
   <text x="150" y="676" fill="#d8ebf8" font-size="24" font-family="Sora, Segoe UI, sans-serif" font-weight="700">Confidence</text>
-  <text x="150" y="710" fill="#8bd7ff" font-size="28" font-family="Space Grotesk, Segoe UI, sans-serif">91%</text>
+  <text x="150" y="710" fill="#8bd7ff" font-size="28" font-family="Space Grotesk, Segoe UI, sans-serif">Example only</text>
 
   <rect x="530" y="632" width="750" height="96" rx="16" fill="#0f2738" stroke="#2e5872"/>
   <text x="560" y="676" fill="#d8ebf8" font-size="24" font-family="Sora, Segoe UI, sans-serif" font-weight="700">Grounded Sources</text>
-  <text x="560" y="710" fill="#8bd7ff" font-size="28" font-family="Space Grotesk, Segoe UI, sans-serif">1,432 technical documents + 88 production logs</text>
+  <text x="560" y="710" fill="#8bd7ff" font-size="28" font-family="Space Grotesk, Segoe UI, sans-serif">Indexed technical documents + production logs</text>
 
   <rect x="980" y="96" width="280" height="10" rx="5" fill="url(#accent)"/>
+  <text x="700" y="814" text-anchor="middle" fill="#ffbe5c" font-size="22" font-family="Space Grotesk, Segoe UI, sans-serif">Illustrative mockup: example figures, not measured results</text>
 </svg>

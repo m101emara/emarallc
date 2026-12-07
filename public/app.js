@@ -155,7 +155,8 @@
         'Demo Focus:',
         fields.demoMessage || 'General platform overview',
         '',
-        'Source URL: ' + window.location.href
+        // Origin and path only: query strings and fragments stay out of the email.
+        'Source URL: ' + window.location.origin + window.location.pathname
       ].join('\n');
     };
 
@@ -177,25 +178,27 @@
             demoMessage: readField('demoMessage', MAX_MESSAGE_LENGTH)
           };
 
-          var subject = 'Investor Demo Request - ' + (fields.companyName || 'Interested Organization');
           var buildMailto = function () {
+            var subject = 'Investor Demo Request - ' +
+              (fields.companyName.slice(0, 60) || 'Interested Organization');
             return 'mailto:' + CONTACT_ADDRESS +
               '?subject=' + encodeURIComponent(subject) +
               '&body=' + encodeURIComponent(buildBody(fields));
           };
 
-          // Shorten the free-text answer rather than hand the mail client a URL
-          // it will silently cut off, then drop the optional fields if the URL
-          // is still too long.
+          // Non-Latin text grows up to nine times when percent-encoded, so cap
+          // the encoded URL, not the character count. Shorten the free-text
+          // answer first, then the optional fields, then the name, re-checking
+          // after every cut, rather than hand the mail client a URL it will
+          // silently cut off.
           var mailto = buildMailto();
-          while (mailto.length > MAX_MAILTO_LENGTH && fields.demoMessage.length > 0) {
-            fields.demoMessage = fields.demoMessage.slice(0, Math.max(0, fields.demoMessage.length - 120));
-            mailto = buildMailto();
-          }
-          if (mailto.length > MAX_MAILTO_LENGTH) {
-            fields.companyName = fields.companyName.slice(0, 60);
-            fields.roleName = fields.roleName.slice(0, 60);
-            mailto = buildMailto();
+          var shrinkOrder = ['demoMessage', 'roleName', 'companyName', 'fullName'];
+          for (var k = 0; k < shrinkOrder.length && mailto.length > MAX_MAILTO_LENGTH; k += 1) {
+            var key = shrinkOrder[k];
+            while (mailto.length > MAX_MAILTO_LENGTH && fields[key].length > 0) {
+              fields[key] = fields[key].slice(0, Math.max(0, fields[key].length - 20));
+              mailto = buildMailto();
+            }
           }
 
           lastRequestBody = buildBody(fields);

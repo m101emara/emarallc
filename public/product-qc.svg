@@ -42,4 +42,5 @@
   <rect x="1004" y="548" width="250" height="150" rx="14" fill="#132d42" stroke="#2f5d78"/>
   <text x="1034" y="592" fill="#d8ecfa" font-size="22" font-family="Sora, Segoe UI, sans-serif">AI Confidence</text>
   <text x="1034" y="644" fill="#ffd791" font-size="44" font-family="Sora, Segoe UI, sans-serif" font-weight="800">90%</text>
+  <text x="700" y="814" text-anchor="middle" fill="#ffbe5c" font-size="22" font-family="Space Grotesk, Segoe UI, sans-serif">Illustrative mockup: example figures, not measured results</text>
 </svg>
