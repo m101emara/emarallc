@@ -517,6 +517,12 @@
       transform: none;
     }
 
+    /* Without JavaScript the form would submit its fields in the page URL,
+       so hide it and offer a plain email link instead. */
+    .no-js #investorForm {
+      display: none;
+    }
+
     .typing::after {
       content: "";
       display: inline-block;
@@ -742,6 +748,9 @@
         <h2 class="section-title reveal">Request Investor Demo</h2>
         <p class="section-copy reveal">Submit this form to draft an email directly to our team at info@emarallc.us. We usually respond within one business day.</p>
         <div class="contact-wrap reveal">
+          <noscript>
+            <p class="section-copy">JavaScript is off, so the form is hidden. Email us at <a href="mailto:info@emarallc.us?subject=Investor%20Demo%20Request">info@emarallc.us</a> instead.</p>
+          </noscript>
           <form id="investorForm" class="contact-grid">
             <div class="contact-field">
               <label for="fullName">Full Name</label>
@@ -797,9 +806,9 @@
     <section id="demo" class="cta">
       <div class="container">
         <div class="panel reveal">
-          <h2 class="section-title">Ready for Production</h2>
+          <h2 class="section-title">Ready for a Pilot</h2>
           <p class="section-copy" style="margin: 0 auto 22px; max-width: 65ch;">
-            A complete industrial AI package: live platform, system architecture, investor deck, and a guided product demo.
+            An industrial AI pilot package: working prototype, system architecture, investor deck, and a guided product demo.
           </p>
           <a href="demo-script.md" class="btn primary">Open Demo Script</a>
         </div>
