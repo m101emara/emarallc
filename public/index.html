@@ -499,6 +499,20 @@
       font-size: 0.9rem;
     }
 
+    .full-draft {
+      width: 100%;
+      min-height: 140px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(7, 18, 28, 0.92);
+      color: #e8f4fc;
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      font-size: 0.9rem;
+      padding: 11px 12px;
+      margin-top: 10px;
+      resize: vertical;
+    }
+
     .cta {
       text-align: center;
       padding-bottom: 80px;
@@ -808,6 +822,8 @@
               <div id="mailtoFallback" class="status-note" hidden>
                 <p>Nothing opened? Write to <a href="mailto:info@emarallc.us">info@emarallc.us</a> and paste your request, or copy it first.</p>
                 <button id="copyRequestBody" class="btn secondary" type="button">Copy request text</button>
+                <label id="fullDraftLabel" class="status-note" for="fullDraftText" hidden>Full request text (untrimmed):</label>
+                <textarea id="fullDraftText" class="full-draft" readonly hidden></textarea>
               </div>
             </div>
           </form>
