@@ -6,7 +6,6 @@ on:
     types: [opened, synchronize]
 
 permissions:
-  pull-requests: write
   contents: read
 
 # One run per pull request: a new push cancels the previous run instead of
@@ -24,7 +23,7 @@ jobs:
       node: ${{ steps.d.outputs.node }}
       python: ${{ steps.d.outputs.python }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - id: d
         run: |
           if [ -f package.json ]; then
@@ -45,8 +44,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           # setup-node's npm cache needs a lockfile; without one it errors out.
@@ -75,8 +74,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
           cache: ${{ hashFiles('requirements.txt', 'pyproject.toml') != '' && 'pip' || '' }}
@@ -101,17 +100,19 @@ jobs:
     name: Constitution checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      BASE_REF: ${{ github.base_ref }}
     outputs:
       fails: ${{ steps.c.outputs.fails }}
       changed_files: ${{ steps.c.outputs.changed_files }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - id: c
         run: |
           set -uo pipefail
-          BASE="origin/${{ github.base_ref }}"
+          BASE="origin/$BASE_REF"
           # Added lines from code files only: console.log written in a README is
           # documentation, not a bug.
           DIFF_CODE=$(git diff "$BASE"...HEAD -- '*.js' '*.jsx' '*.mjs' '*.cjs' '*.ts' '*.tsx' | grep '^+' | grep -v '^+++' || true)
@@ -141,7 +142,7 @@ jobs:
             FAILS="${FAILS}print-statements;"
           fi
 
-          if printf '%s\n' "$DIFF_ALL" | grep -Ei 'sk-[a-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC )?PRIVATE KEY|xox[bap]-'; then
+          if printf '%s\n' "$DIFF_ALL" | grep -Ei '(^|[^A-Za-z0-9_-])(sk-[a-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC )?PRIVATE KEY|xox[bap]-)'; then
             FAILS="${FAILS}hardcoded-secrets;"
           fi
 
@@ -164,8 +165,10 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      pull-requests: write
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const icon = (v) => v === 'success' ? '✅' : (v === 'skipped' ? '➖' : '❌');
@@ -202,6 +205,11 @@ jobs:
     needs: [report]
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      BASE_REF: ${{ github.base_ref }}
+    permissions:
+      contents: read
+      pull-requests: write
     # Advisory only: this job is not part of any merge gate, and its output is a
     # model guess at the diff, not a verdict.
     # NOTE: the `secrets` context is NOT allowed in jobs.<job>.if — GitHub
@@ -209,13 +217,13 @@ jobs:
     env:
       AI_API_KEY: ${{ secrets.AI_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - name: Generate review
         if: ${{ env.AI_API_KEY != '' }}
         run: |
-          BASE="origin/${{ github.base_ref }}"
+          BASE="origin/$BASE_REF"
           DIFF=$(git diff "$BASE"...HEAD | head -c 60000)
           {
             echo "You are giving an advisory second opinion on a pull request. Be terse, no fluff."
@@ -242,7 +250,7 @@ jobs:
           AI_MODEL: ${{ vars.AI_MODEL }}
       - name: Post AI review
         if: ${{ env.AI_API_KEY != '' }}
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const fs = require('fs');

@@ -16,6 +16,12 @@
 
   document.documentElement.classList.remove('no-js');
 
+  // .slice() cuts UTF-16 code units: trimming emoji or rare CJK text can
+  // leave a lone surrogate. Trim by code point instead.
+  var trimChars = function (value, limit) {
+    return Array.from(value).slice(0, Math.max(0, limit)).join('');
+  };
+
   function showAllReveals() {
     var items = document.querySelectorAll('.reveal');
     for (var i = 0; i < items.length; i += 1) {
@@ -156,7 +162,9 @@
         fields.demoMessage || 'General platform overview',
         '',
         // Origin and path only: query strings and fragments stay out of the email.
-        'Source URL: ' + window.location.origin + window.location.pathname
+        // The Source URL is a field so the shrink loop below can trim its path.
+        'Source URL: ' + (fields.sourceUrl ||
+          window.location.origin + window.location.pathname)
       ].join('\n');
     };
 
@@ -167,7 +175,7 @@
         try {
           var readField = function (id, limit) {
             var el = document.getElementById(id);
-            return el ? el.value.trim().slice(0, limit) : '';
+            return el ? trimChars(el.value.trim(), limit) : '';
           };
 
           var fields = {
@@ -175,12 +183,13 @@
             workEmail: readField('workEmail', MAX_FIELD_LENGTH + 40),
             companyName: readField('companyName', MAX_FIELD_LENGTH),
             roleName: readField('roleName', MAX_FIELD_LENGTH),
-            demoMessage: readField('demoMessage', MAX_MESSAGE_LENGTH)
+            demoMessage: readField('demoMessage', MAX_MESSAGE_LENGTH),
+            sourceUrl: window.location.origin + window.location.pathname
           };
 
           var buildMailto = function () {
             var subject = 'Investor Demo Request - ' +
-              (fields.companyName.slice(0, 60) || 'Interested Organization');
+              (trimChars(fields.companyName, 60) || 'Interested Organization');
             return 'mailto:' + CONTACT_ADDRESS +
               '?subject=' + encodeURIComponent(subject) +
               '&body=' + encodeURIComponent(buildBody(fields));
@@ -188,15 +197,16 @@
 
           // Non-Latin text grows up to nine times when percent-encoded, so cap
           // the encoded URL, not the character count. Shorten the free-text
-          // answer first, then the optional fields, then the name, re-checking
-          // after every cut, rather than hand the mail client a URL it will
-          // silently cut off.
+          // answer first, then the optional fields, then the work email, the
+          // name, and finally the Source URL path (trimmed from the end, so
+          // the path goes before the origin), re-checking after every cut,
+          // rather than hand the mail client a URL it will silently cut off.
           var mailto = buildMailto();
-          var shrinkOrder = ['demoMessage', 'roleName', 'companyName', 'fullName'];
+          var shrinkOrder = ['demoMessage', 'roleName', 'companyName', 'workEmail', 'fullName', 'sourceUrl'];
           for (var k = 0; k < shrinkOrder.length && mailto.length > MAX_MAILTO_LENGTH; k += 1) {
             var key = shrinkOrder[k];
             while (mailto.length > MAX_MAILTO_LENGTH && fields[key].length > 0) {
-              fields[key] = fields[key].slice(0, Math.max(0, fields[key].length - 20));
+              fields[key] = trimChars(fields[key], Array.from(fields[key]).length - 20);
               mailto = buildMailto();
             }
           }

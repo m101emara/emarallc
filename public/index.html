@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Emara AI | Industrial Intelligence for Coatings</title>
   <meta name="description" content="Emara AI is the intelligence layer for paint manufacturing: formulation optimization, defect diagnosis, and AI-powered manufacturing workflows." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -480,6 +481,15 @@
       min-height: 120px;
     }
 
+    /* Keyboard users need a visible focus ring; mouse users don't. */
+    .contact-field input:focus-visible,
+    .contact-field textarea:focus-visible,
+    .btn:focus-visible,
+    .nav a:focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 2px;
+    }
+
     .full {
       grid-column: 1 / -1;
     }
@@ -521,6 +531,17 @@
        so hide it and offer a plain email link instead. */
     .no-js #investorForm {
       display: none;
+    }
+
+    /* Shown only while the no-js class is still on <html>: JavaScript off,
+       or app.js blocked/failed to load. app.js removes the class on run, so
+       this stays hidden whenever the form script works. */
+    .no-js-only {
+      display: none;
+    }
+
+    .no-js .no-js-only {
+      display: block;
     }
 
     .noscript-contact a {
@@ -783,13 +804,14 @@
                 <button class="btn primary" type="submit">Send Request Email</button>
                 <a class="btn secondary" href="mailto:info@emarallc.us">Email Directly</a>
               </div>
-              <div id="formStatus" class="status-note">Your email app will open with a prefilled message to info@emarallc.us.</div>
+              <div id="formStatus" class="status-note" role="status" aria-live="polite">Your email app will open with a prefilled message to info@emarallc.us.</div>
               <div id="mailtoFallback" class="status-note" hidden>
                 <p>Nothing opened? Write to <a href="mailto:info@emarallc.us">info@emarallc.us</a> and paste your request, or copy it first.</p>
                 <button id="copyRequestBody" class="btn secondary" type="button">Copy request text</button>
               </div>
             </div>
           </form>
+          <p class="status-note no-js-only">The form script didn't load, so the form is hidden. Email us at <a href="mailto:info@emarallc.us?subject=Investor%20Demo%20Request">info@emarallc.us</a> directly.</p>
         </div>
       </div>
     </section>
