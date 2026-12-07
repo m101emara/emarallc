@@ -27,7 +27,7 @@ Step 5 - Agent Workflows:
 Step 6 - Business Value:
 "This reduces R&D cycle time, improves batch consistency, and lowers operational cost."
 
-Step 7 - Scale Story (Critical for Cloud Programs):
+Step 7 - Scale Story:
 "Our platform continuously processes technical documents and production data, requiring scalable cloud infrastructure for real-time inference and multi-client deployment."
 
 Closing:

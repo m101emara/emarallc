@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -255,6 +255,34 @@
       font-family: "Sora", "Segoe UI", sans-serif;
     }
 
+    .stat-note {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--alert);
+    }
+
+    .stats-note {
+      margin-top: 16px;
+      font-size: 0.9rem;
+    }
+
+    .field-hint {
+      color: #7fa3b8;
+      font-size: 0.82rem;
+      text-align: right;
+    }
+
+    .status-note a {
+      color: var(--brand);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
     .stack {
       display: grid;
       gap: 14px;
@@ -461,19 +489,6 @@
       font-size: 0.9rem;
     }
 
-    .admin-only,
-    .admin-only-inline {
-      display: none !important;
-    }
-
-    body.admin-mode .admin-only {
-      display: block !important;
-    }
-
-    body.admin-mode .admin-only-inline {
-      display: inline-flex !important;
-    }
-
     .cta {
       text-align: center;
       padding-bottom: 80px;
@@ -494,6 +509,23 @@
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Without JavaScript the reveal animation never runs, so content must show. */
+    .no-js .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Without JavaScript the form would submit its fields in the page URL,
+       so hide it and offer a plain email link instead. */
+    .no-js #investorForm {
+      display: none;
+    }
+
+    .noscript-contact a {
+      color: #8bd7ff;
+      text-decoration: underline;
     }
 
     .typing::after {
@@ -566,9 +598,9 @@
       <nav class="nav">
         <a href="#platform">Platform</a>
         <a href="#architecture">Architecture</a>
-        <a href="#pitch-link" class="admin-only-inline">Pitch Deck</a>
+        <a href="#pitch-link">Pitch Deck</a>
         <a href="#investor">Investor Story</a>
-        <a href="#demo" class="btn secondary admin-only-inline">Watch Demo Flow</a>
+        <a href="#demo" class="btn secondary">Watch Demo Flow</a>
       </nav>
     </div>
   </header>
@@ -587,7 +619,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn primary" href="#contact">Request Investor Demo</a>
-            <a class="btn secondary admin-only-inline" href="pitch-deck.html">Open Pitch Deck</a>
+            <a class="btn secondary" href="pitch-deck.html">Open Pitch Deck</a>
           </div>
         </div>
 
@@ -595,7 +627,8 @@
           <h3>Live Assistant Simulation</h3>
           <div class="chat-bubble ask">Operator: Why is this exterior batch cracking after drying?</div>
           <div class="chat-bubble answer typing" id="typed-output">AI: Likely binder rigidity + solvent ratio imbalance. Recommend plasticizer adjustment and staged cure profile.</div>
-          <div class="chat-bubble ask">System: Confidence 91% from 1,432 related documents and 88 historical production logs.</div>
+          <div class="chat-bubble ask">System: Answer grounded in indexed technical documents and production logs.</div>
+          <p class="status-note">Illustrative output, not a live model response.</p>
         </aside>
       </div>
     </section>
@@ -607,18 +640,21 @@
           Emara AI is a multi-client industrial SaaS platform. We continuously process technical documents and production data for real-time inference, cross-plant insights, and defensible model performance.
         </p>
         <div class="stats">
-          <article class="stat reveal"><strong>40%</strong> Faster formulation cycles</article>
-          <article class="stat reveal"><strong>28%</strong> Lower defect rework rate</article>
-          <article class="stat reveal"><strong>3x</strong> Faster technical reporting</article>
-          <article class="stat reveal"><strong>24/7</strong> AI support for plant teams</article>
+          <article class="stat reveal"><strong>40%</strong> Faster formulation cycles<span class="stat-note">Pilot target</span></article>
+          <article class="stat reveal"><strong>28%</strong> Lower defect rework rate<span class="stat-note">Pilot target</span></article>
+          <article class="stat reveal"><strong>3x</strong> Faster technical reporting<span class="stat-note">Pilot target</span></article>
+          <article class="stat reveal"><strong>24/7</strong> AI support for plant teams<span class="stat-note">Support model</span></article>
         </div>
+        <p class="section-copy reveal stats-note">
+          The percentages above are pilot targets we are working toward with design partners. They are not measured customer results.
+        </p>
       </div>
     </section>
 
     <section id="platform">
       <div class="container">
         <h2 class="section-title reveal">SaaS Platform Preview</h2>
-        <p class="section-copy reveal">A convincing product narrative for investor review: one dashboard, three outcomes, measurable operational value.</p>
+        <p class="section-copy reveal">One dashboard, three workflows: AI chat for troubleshooting, formulation studio for trade-off simulation, and QC analytics for defect trends.</p>
 
         <div class="demo reveal">
           <div class="demo-sidebar">
@@ -717,26 +753,30 @@
         <h2 class="section-title reveal">Request Investor Demo</h2>
         <p class="section-copy reveal">Submit this form to draft an email directly to our team at info@emarallc.us. We usually respond within one business day.</p>
         <div class="contact-wrap reveal">
+          <noscript>
+            <p class="section-copy noscript-contact">JavaScript is off, so the form is hidden. Email us at <a href="mailto:info@emarallc.us?subject=Investor%20Demo%20Request">info@emarallc.us</a> instead.</p>
+          </noscript>
           <form id="investorForm" class="contact-grid">
             <div class="contact-field">
               <label for="fullName">Full Name</label>
-              <input id="fullName" name="fullName" type="text" required placeholder="Your name" />
+              <input id="fullName" name="fullName" type="text" maxlength="120" required placeholder="Your name" />
             </div>
             <div class="contact-field">
               <label for="workEmail">Work Email</label>
-              <input id="workEmail" name="workEmail" type="email" required placeholder="you@company.com" />
+              <input id="workEmail" name="workEmail" type="email" maxlength="160" required placeholder="you@company.com" />
             </div>
             <div class="contact-field">
               <label for="companyName">Company</label>
-              <input id="companyName" name="companyName" type="text" placeholder="Company name" />
+              <input id="companyName" name="companyName" type="text" maxlength="120" placeholder="Company name" />
             </div>
             <div class="contact-field">
               <label for="roleName">Role</label>
-              <input id="roleName" name="roleName" type="text" placeholder="Founder, VC, Program Reviewer..." />
+              <input id="roleName" name="roleName" type="text" maxlength="120" placeholder="Founder, VC, Technical Lead..." />
             </div>
             <div class="contact-field full">
               <label for="demoMessage">What would you like to see in the demo?</label>
-              <textarea id="demoMessage" name="demoMessage" placeholder="Tell us your focus area: formulation optimization, QC analytics, architecture, pilots, pricing..."></textarea>
+              <textarea id="demoMessage" name="demoMessage" maxlength="800" placeholder="Tell us your focus area: formulation optimization, QC analytics, architecture, pilots, pricing..."></textarea>
+              <div class="field-hint"><span id="messageCount">0 / 800</span></div>
             </div>
             <div class="contact-field full">
               <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
@@ -744,13 +784,17 @@
                 <a class="btn secondary" href="mailto:info@emarallc.us">Email Directly</a>
               </div>
               <div id="formStatus" class="status-note">Your email app will open with a prefilled message to info@emarallc.us.</div>
+              <div id="mailtoFallback" class="status-note" hidden>
+                <p>Nothing opened? Write to <a href="mailto:info@emarallc.us">info@emarallc.us</a> and paste your request, or copy it first.</p>
+                <button id="copyRequestBody" class="btn secondary" type="button">Copy request text</button>
+              </div>
             </div>
           </form>
         </div>
       </div>
     </section>
 
-    <section id="pitch-link" class="admin-only">
+    <section id="pitch-link">
       <div class="container">
         <h2 class="section-title reveal">Pitch Deck Page (Shareable Link)</h2>
         <p class="section-copy reveal">Your pitch deck is a separate page. Open it directly or copy the link and share it with investors.</p>
@@ -764,12 +808,12 @@
       </div>
     </section>
 
-    <section id="demo" class="cta admin-only">
+    <section id="demo" class="cta">
       <div class="container">
         <div class="panel reveal">
-          <h2 class="section-title">Ready for Production</h2>
+          <h2 class="section-title">Ready for a Pilot</h2>
           <p class="section-copy" style="margin: 0 auto 22px; max-width: 65ch;">
-            A complete industrial AI package: live platform, system architecture, investor deck, and a guided product demo.
+            An industrial AI pilot package: working prototype, system architecture, investor deck, and a guided product demo.
           </p>
           <a href="demo-script.md" class="btn primary">Open Demo Script</a>
         </div>
@@ -777,96 +821,6 @@
     </section>
   </main>
 
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const adminParam = params.get('admin');
-    if (adminParam === '1') {
-      localStorage.setItem('emarallc-admin', '1');
-    } else if (adminParam === '0') {
-      localStorage.removeItem('emarallc-admin');
-    }
-
-    const isAdminMode = localStorage.getItem('emarallc-admin') === '1';
-    if (isAdminMode) {
-      document.body.classList.add('admin-mode');
-    }
-
-    const items = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      }
-    }, { threshold: 0.14 });
-
-    for (const item of items) {
-      observer.observe(item);
-    }
-
-    // Lightweight loop to keep the hero response feeling live during demos.
-    const typedOutput = document.getElementById('typed-output');
-    const phrases = [
-      'AI: Likely binder rigidity + solvent ratio imbalance. Recommend plasticizer adjustment and staged cure profile.',
-      'AI: Top risk indicators: humidity variance, rapid cure cycle, and high film stress in current batch.',
-      'AI: Suggested action plan generated with references from historical defects and technical documents.'
-    ];
-    let idx = 0;
-
-    setInterval(() => {
-      idx = (idx + 1) % phrases.length;
-      typedOutput.textContent = phrases[idx];
-    }, 3800);
-
-    const deckUrlEl = document.getElementById('deckUrl');
-    const copyDeckBtn = document.getElementById('copyDeckLink');
-    const absoluteDeckUrl = `${window.location.origin}/pitch-deck.html`;
-    deckUrlEl.textContent = absoluteDeckUrl;
-
-    copyDeckBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(absoluteDeckUrl);
-        copyDeckBtn.textContent = 'Copied';
-        setTimeout(() => {
-          copyDeckBtn.textContent = 'Copy Share Link';
-        }, 1400);
-      } catch {
-        copyDeckBtn.textContent = 'Copy Failed';
-      }
-    });
-
-    const investorForm = document.getElementById('investorForm');
-    const formStatus = document.getElementById('formStatus');
-    investorForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const fullName = document.getElementById('fullName').value.trim();
-      const workEmail = document.getElementById('workEmail').value.trim();
-      const companyName = document.getElementById('companyName').value.trim();
-      const roleName = document.getElementById('roleName').value.trim();
-      const demoMessage = document.getElementById('demoMessage').value.trim();
-
-      const subject = `Investor Demo Request - ${companyName || 'Interested Organization'}`;
-      const bodyLines = [
-        'Hello Emara AI Team,',
-        '',
-        'I would like to request an investor demo.',
-        '',
-        `Name: ${fullName}`,
-        `Work Email: ${workEmail}`,
-        `Company: ${companyName || 'Not provided'}`,
-        `Role: ${roleName || 'Not provided'}`,
-        '',
-        'Demo Focus:',
-        demoMessage || 'General platform overview',
-        '',
-        `Source URL: ${window.location.href}`
-      ];
-
-      const mailto = `mailto:info@emarallc.us?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-      window.location.href = mailto;
-      formStatus.textContent = 'Opening your email app with a prefilled investor request...';
-    });
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>
