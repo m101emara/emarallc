@@ -113,11 +113,28 @@ jobs:
         run: |
           set -uo pipefail
           BASE="origin/$BASE_REF"
+          # A failed diff read must fail the check, never look like an empty
+          # diff. Every git diff below is captured with its exit status
+          # checked separately from the grep filters (grep exits 1 on
+          # "no match", which is normal and stays that way).
+          DIFF_ERR="$(mktemp)"
+          diff_read_failed() {
+            echo "::error::Constitution check could not read the diff (git diff failed for base $BASE): $(head -n 1 "$DIFF_ERR")"
+            {
+              echo "changed_files=0"
+              echo "fails=diff-read-failed"
+            } >> "$GITHUB_OUTPUT"
+            rm -f "$DIFF_ERR" "$DIFF_ERR.failed"
+            exit 1
+          }
+
           # Added lines from code files only: console.log written in a README is
           # documentation, not a bug.
-          DIFF_CODE=$(git diff "$BASE"...HEAD -- '*.js' '*.jsx' '*.mjs' '*.cjs' '*.ts' '*.tsx' | grep '^+' | grep -v '^+++' || true)
+          DIFF_CODE=$(git diff "$BASE"...HEAD -- '*.js' '*.jsx' '*.mjs' '*.cjs' '*.ts' '*.tsx' 2>"$DIFF_ERR") || diff_read_failed
+          DIFF_CODE=$(printf '%s' "$DIFF_CODE" | grep '^+' | grep -v '^+++' || true)
           # Added lines from any file, for the secret scan.
-          DIFF_ALL=$(git diff "$BASE"...HEAD | grep '^+' | grep -v '^+++' || true)
+          DIFF_ALL=$(git diff "$BASE"...HEAD 2>"$DIFF_ERR") || diff_read_failed
+          DIFF_ALL=$(printf '%s' "$DIFF_ALL" | grep '^+' | grep -v '^+++' || true)
 
           FAILS=""
           if printf '%s\n' "$DIFF_CODE" | grep -E 'console\.(log|debug|info)\('; then
@@ -131,12 +148,21 @@ jobs:
           # per-file diffs are collected first: a deletion-only file ends its
           # iteration non-zero, and under pipefail that hides a match found in
           # an earlier file.
-          PY_FILES=$(git diff "$BASE"...HEAD --name-only -- '*.py' | grep -v -E '(^|/)tests?/' || true)
+          PY_FILES=$(git diff "$BASE"...HEAD --name-only -- '*.py' 2>"$DIFF_ERR") || diff_read_failed
+          PY_FILES=$(printf '%s' "$PY_FILES" | grep -v -E '(^|/)tests?/' || true)
           PY_ADDED=""
           if [ -n "$PY_FILES" ]; then
+            rm -f "$DIFF_ERR.failed"
             PY_ADDED=$(printf '%s\n' "$PY_FILES" | while IFS= read -r f; do
-              git diff "$BASE"...HEAD -- "$f" | grep '^+' | grep -v '^+++' || true
+              if ! FILE_DIFF=$(git diff "$BASE"...HEAD -- "$f" 2>"$DIFF_ERR"); then
+                touch "$DIFF_ERR.failed"
+                continue
+              fi
+              printf '%s' "$FILE_DIFF" | grep '^+' | grep -v '^+++' || true
             done)
+            if [ -f "$DIFF_ERR.failed" ]; then
+              diff_read_failed
+            fi
           fi
           if printf '%s\n' "$PY_ADDED" | grep -E '(^|[^.[:alnum:]_])print\('; then
             FAILS="${FAILS}print-statements;"
@@ -148,11 +174,17 @@ jobs:
 
           # Write the outputs before anything can exit non-zero, so the report
           # job reads real values even when this step fails.
-          CHANGED=$(git diff "$BASE"...HEAD --name-only | wc -l | tr -d ' ')
+          CHANGED_FILES=$(git diff "$BASE"...HEAD --name-only 2>"$DIFF_ERR") || diff_read_failed
+          if [ -z "$CHANGED_FILES" ]; then
+            CHANGED=0
+          else
+            CHANGED=$(printf '%s\n' "$CHANGED_FILES" | wc -l | tr -d ' ')
+          fi
           {
             echo "changed_files=$CHANGED"
             echo "fails=$FAILS"
           } >> "$GITHUB_OUTPUT"
+          rm -f "$DIFF_ERR"
 
           if [ -n "$FAILS" ]; then
             echo "::error::Constitution check failed: $FAILS"
