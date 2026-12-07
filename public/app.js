@@ -195,6 +195,19 @@
         event.preventDefault();
 
         try {
+          // A previous request's draft must never outlive its own submit:
+          // clear the visible draft and the stored body before building
+          // the new one, so a short request after a long one leaves no
+          // stale text behind for the user to copy by mistake.
+          lastRequestBody = '';
+          if (fullDraftText) {
+            fullDraftText.value = '';
+            fullDraftText.hidden = true;
+          }
+          if (fullDraftLabel) {
+            fullDraftLabel.hidden = true;
+          }
+
           var readField = function (id, limit) {
             var el = document.getElementById(id);
             return el ? trimChars(el.value.trim(), limit) : '';
@@ -309,6 +322,9 @@
 
         if (!navigator.clipboard) {
           copyBodyBtn.textContent = 'Copy Failed';
+          // The draft stays manually selectable: show the full text on
+          // the page so the user can select and copy it by hand.
+          showFullDraft();
           return;
         }
 
@@ -319,6 +335,7 @@
           }, 1400);
         }, function () {
           copyBodyBtn.textContent = 'Copy Failed';
+          showFullDraft();
         });
       });
     }
