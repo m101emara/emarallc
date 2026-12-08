@@ -145,14 +145,14 @@
       return [
         'Hello Emara AI Team,',
         '',
-        'I would like to request an investor demo.',
+        'I would like to request a product walkthrough.',
         '',
         'Name: ' + fields.fullName,
         'Work Email: ' + fields.workEmail,
         'Company: ' + (fields.companyName || 'Not provided'),
         'Role: ' + (fields.roleName || 'Not provided'),
         '',
-        'Demo Focus:',
+        'Focus:',
         fields.demoMessage || 'General platform overview',
         '',
         // Origin and path only: query strings and fragments stay out of the email.
@@ -179,7 +179,7 @@
           };
 
           var buildMailto = function () {
-            var subject = 'Investor Demo Request - ' +
+            var subject = 'Product Walkthrough Request - ' +
               (fields.companyName.slice(0, 60) || 'Interested Organization');
             return 'mailto:' + CONTACT_ADDRESS +
               '?subject=' + encodeURIComponent(subject) +
@@ -204,7 +204,7 @@
           lastRequestBody = buildBody(fields);
           window.location.href = mailto;
           if (formStatus) {
-            formStatus.textContent = 'Opening your email app with a prefilled investor request...';
+            formStatus.textContent = 'Opening your email app with a prefilled request...';
           }
           if (fallbackBox) {
             fallbackBox.hidden = false;
