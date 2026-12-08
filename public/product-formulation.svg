@@ -24,18 +24,10 @@
   <text x="732" y="366" fill="#c2efd9" font-size="22" font-family="Space Grotesk, Segoe UI, sans-serif">Goal: lower cracking risk</text>
 
   <rect x="110" y="474" width="1180" height="260" rx="18" fill="#102538" stroke="#2a5672"/>
-  <text x="142" y="524" fill="#d8ecfa" font-size="24" font-family="Sora, Segoe UI, sans-serif" font-weight="700">Predicted Performance</text>
-  <rect x="142" y="560" width="220" height="18" rx="9" fill="#1a3e57"/>
-  <rect x="142" y="560" width="170" height="18" rx="9" fill="#2ec5ff"/>
-  <text x="378" y="575" fill="#a8c2d6" font-size="20" font-family="Space Grotesk, Segoe UI, sans-serif">Adhesion Stability: 77%</text>
-
-  <rect x="142" y="600" width="220" height="18" rx="9" fill="#1a3e57"/>
-  <rect x="142" y="600" width="196" height="18" rx="9" fill="#7bf1a8"/>
-  <text x="378" y="615" fill="#a8c2d6" font-size="20" font-family="Space Grotesk, Segoe UI, sans-serif">Crack Resistance: 89%</text>
-
-  <rect x="142" y="640" width="220" height="18" rx="9" fill="#1a3e57"/>
-  <rect x="142" y="640" width="182" height="18" rx="9" fill="#81d6ff"/>
-  <text x="378" y="655" fill="#a8c2d6" font-size="20" font-family="Space Grotesk, Segoe UI, sans-serif">Drying Uniformity: 83%</text>
+  <text x="142" y="524" fill="#d8ecfa" font-size="24" font-family="Sora, Segoe UI, sans-serif" font-weight="700">Performance Areas</text>
+  <text x="142" y="575" fill="#a8c2d6" font-size="20" font-family="Space Grotesk, Segoe UI, sans-serif">Adhesion stability</text>
+  <text x="142" y="615" fill="#a8c2d6" font-size="20" font-family="Space Grotesk, Segoe UI, sans-serif">Crack resistance</text>
+  <text x="142" y="655" fill="#a8c2d6" font-size="20" font-family="Space Grotesk, Segoe UI, sans-serif">Drying uniformity</text>
 
   <text x="700" y="590" fill="#d6ecfa" font-size="22" font-family="Space Grotesk, Segoe UI, sans-serif">Goal: shorter trial cycles</text>
   <text x="700" y="666" fill="#d6ecfa" font-size="22" font-family="Space Grotesk, Segoe UI, sans-serif">Grounded in historical batches and documents</text>

@@ -203,6 +203,32 @@
         print-color-adjust: exact;
       }
     }
+
+    @media (max-width: 640px) {
+      .deck {
+        padding: 12px;
+        gap: 16px;
+      }
+
+      .slide {
+        min-height: 0;
+        padding: 24px;
+      }
+
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.5rem; }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .pill {
+        max-width: 100%;
+        white-space: normal;
+        flex-wrap: wrap;
+      }
+    }
   </style>
 </head>
 <body>
@@ -372,7 +398,7 @@
     <section class="slide">
       <p class="kicker">11 Work With Us</p>
       <h2>Bring AI to your plant floor</h2>
-      <p class="big">We are onboarding manufacturing partners — formulation copilots, defect diagnosis, and QC analytics tailored to your plant.</p>
+      <p class="big">Talk to us about formulation copilots, defect diagnosis, and QC analytics for your plant.</p>
       <div class="pill">Contact: Emara LLC | info@emarallc.us</div>
     </section>
   </main>
