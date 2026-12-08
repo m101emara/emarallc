@@ -16,13 +16,13 @@ Published (everything in `public/` is uploaded and served):
 | `public/product-chat.svg` | Product visual: AI chat |
 | `public/product-formulation.svg` | Product visual: formulation studio |
 | `public/product-qc.svg` | Product visual: QC analytics |
-| `public/demo-script.md` | Demo narrative linked from the "Open Demo Script" button |
 
 Kept in the repository but never published:
 
 - `wrangler.jsonc` - Worker and asset configuration
 - `README.md` - this file
 - `deck-narration-60s.md` - voiceover script timed to the 12 deck sections
+- `internal/demo-script.md` - original demo narrative, preserved for reference; not published and not linked from the site
 - `.github/workflows/pr-review.yml` - pull request review bot
 - `.gitignore`, `.dev.vars*`, `.env*` - local configuration and secrets
 
@@ -54,7 +54,7 @@ for p in /.github/workflows/pr-review.yml /README.md /wrangler.jsonc /demo-scrip
 done
 ```
 
-The first three must return `404`. `/demo-script.md` returns `200` on purpose: it is served from `public/` as `text/plain`.
+All four must return `404`. `/demo-script.md` used to return `200` when it was served from `public/` as `text/plain`; it now lives under `internal/` and is no longer published.
 
 ## Content rules
 
