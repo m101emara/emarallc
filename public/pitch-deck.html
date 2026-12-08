@@ -203,6 +203,32 @@
         print-color-adjust: exact;
       }
     }
+
+    @media (max-width: 640px) {
+      .deck {
+        padding: 12px;
+        gap: 16px;
+      }
+
+      .slide {
+        min-height: 0;
+        padding: 24px;
+      }
+
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.5rem; }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .pill {
+        max-width: 100%;
+        white-space: normal;
+        flex-wrap: wrap;
+      }
+    }
   </style>
 </head>
 <body>
@@ -238,7 +264,7 @@
 
     <section class="slide">
       <p class="kicker">03 Product</p>
-      <h2>Single dashboard, measurable outcomes</h2>
+      <h2>Single dashboard, three core workflows</h2>
       <div class="grid-2">
         <article class="card">
           <h3>Platform Modules</h3>
@@ -263,18 +289,18 @@
 
     <section class="slide">
       <p class="kicker">04 Product Visuals</p>
-      <h2>Demo-ready UI narrative for investor review</h2>
+      <h2>Product visuals</h2>
       <div class="grid-3">
         <article class="card">
-          <img class="architecture" src="product-chat.svg" alt="AI chat screenshot" />
+          <img class="architecture" src="product-chat.svg" alt="Emara AI chat assistant" />
           <p style="margin-top: 10px;">AI assistant for grounded root-cause diagnosis.</p>
         </article>
         <article class="card">
-          <img class="architecture" src="product-formulation.svg" alt="Formulation screenshot" />
+          <img class="architecture" src="product-formulation.svg" alt="Formulation studio" />
           <p style="margin-top: 10px;">Formulation optimization workspace with AI recommendations.</p>
         </article>
         <article class="card">
-          <img class="architecture" src="product-qc.svg" alt="QC screenshot" />
+          <img class="architecture" src="product-qc.svg" alt="QC analytics dashboard" />
           <p style="margin-top: 10px;">QC analytics with trend monitoring and predictive alerts.</p>
         </article>
       </div>
@@ -284,7 +310,7 @@
       <p class="kicker">05 Architecture</p>
       <h2>Cloud architecture designed for scale and trust</h2>
       <img class="architecture" src="architecture.svg" alt="System architecture" />
-      <p>Our system continuously processes technical documents and production data, requiring scalable compute for real-time inference and multi-client deployment.</p>
+      <p>The platform is designed to process technical documents and production data, with scalable compute for inference across client deployments.</p>
     </section>
 
     <section class="slide">
@@ -304,14 +330,13 @@
     </section>
 
     <section class="slide">
-      <p class="kicker">07 Target Outcomes</p>
-      <h2>Pilot targets for the first plant deployments</h2>
+      <p class="kicker">07 What We Improve</p>
+      <h2>Where Emara AI helps first</h2>
       <div class="grid-3">
-        <article class="metric"><strong>40%</strong> Faster formulation iteration cycles<span class="metric-note">Target</span></article>
-        <article class="metric"><strong>28%</strong> Lower defect rework rates<span class="metric-note">Target</span></article>
-        <article class="metric"><strong>3x</strong> Faster documentation workflows<span class="metric-note">Target</span></article>
+        <article class="metric">Faster formulation iteration cycles</article>
+        <article class="metric">Lower defect rework rates</article>
+        <article class="metric">Faster documentation workflows</article>
       </div>
-      <p>These are pilot targets, not measured customer results. Current phase: pilot-ready product package and enterprise demo workflow for partner onboarding.</p>
     </section>
 
     <section class="slide">
@@ -373,7 +398,7 @@
     <section class="slide">
       <p class="kicker">11 Work With Us</p>
       <h2>Bring AI to your plant floor</h2>
-      <p class="big">We are onboarding pilot manufacturing partners for production deployments — formulation copilots, defect diagnosis, and QC analytics tailored to your plant.</p>
+      <p class="big">Talk to us about formulation copilots, defect diagnosis, and QC analytics for your plant.</p>
       <div class="pill">Contact: Emara LLC | info@emarallc.us</div>
     </section>
   </main>
